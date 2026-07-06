@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fun, interactive random wheel spinner with a bold neo-brutalism design. Add your options and spin to decide!">
+  <title>Spin It! — Random Wheel Spinner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header -->
+  <header id="site-header">
+    <div class="header-inner">
+      <h1 id="site-title">🎰 SPIN IT!</h1>
+      <p class="header-tagline">Can't decide? Let the wheel decide for you.</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-main">
+    <div class="app-layout">
+
+      <!-- Left Panel: Controls -->
+      <section id="controls-panel" class="panel">
+        <div class="panel-header">
+          <h2>⚡ OPTIONS</h2>
+        </div>
+
+        <div class="panel-body">
+          <!-- Input Area -->
+          <div id="input-area">
+            <div class="input-row">
+              <input
+                type="text"
+                id="new-item-input"
+                placeholder="Type an option..."
+                maxlength="30"
+                autocomplete="off"
+              >
+              <button id="add-item-btn" class="btn btn-add" title="Add option">+</button>
+            </div>
+          </div>
+
+          <!-- Items List -->
+          <div id="items-list-container">
+            <ul id="items-list"></ul>
+          </div>
+
+
+          <!-- Actions -->
+          <div id="actions-area">
+            <button id="shuffle-btn" class="btn btn-secondary">🔀 Shuffle</button>
+            <button id="clear-btn" class="btn btn-danger">🗑️ Clear All</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Center: Wheel -->
+      <section id="wheel-section">
+        <div id="wheel-container">
+          <div id="wheel-pointer">▼</div>
+          <canvas id="wheel-canvas" width="500" height="500"></canvas>
+        </div>
+
+        <button id="spin-btn" class="btn btn-spin">
+          <span class="spin-text">SPIN!</span>
+          <span class="spin-icon">🌀</span>
+        </button>
+      </section>
+
+      <!-- Right Panel: History -->
+      <section id="history-panel" class="panel">
+        <div class="panel-header">
+          <h2>📜 HISTORY</h2>
+        </div>
+        <div class="panel-body">
+          <ul id="history-list">
+            <li class="history-empty">No spins yet. Give it a whirl!</li>
+          </ul>
+          <button id="clear-history-btn" class="btn btn-secondary btn-small">Clear History</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Winner Modal -->
+  <div id="winner-modal" class="modal-overlay" aria-hidden="true">
+    <div id="winner-modal-content" class="modal-content">
+      <div class="modal-emoji">🎉</div>
+      <h2 class="modal-title">WINNER!</h2>
+      <p id="winner-name" class="modal-winner"></p>
+      <button id="modal-close-btn" class="btn btn-primary">Nice!</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="site-footer">
+    <p>Made with <span class="heart">♥</span> and bold borders. Spin responsibly.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
