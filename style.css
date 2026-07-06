@@ -131,7 +131,7 @@ body {
 .panel-header {
   background: var(--accent-2);
   border-bottom: var(--border-w) solid var(--border);
-  padding: 16px 20px;
+  padding: 20px 24px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -145,7 +145,7 @@ body {
 }
 
 .panel-body {
-  padding: 20px;
+  padding: 24px;
   background: linear-gradient(180deg, var(--white) 0%, var(--bg-alt) 100%);
 }
 
